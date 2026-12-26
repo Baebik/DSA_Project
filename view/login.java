@@ -20,7 +20,12 @@ public class login extends JFrame {
         JButton loginButton = createButton("Login");
         addRow(card, remember, 14);
         addRow(card, loginButton, 18);
-        addRow(card, createLink("<html>Don't have an account? <b>Register</b></html>"), 14);
+        JButton registerLink = createLink("<html>Don't have an account? <b>Register</b></html>");
+registerLink.addActionListener(e -> {
+    new register().setVisible(true);
+    dispose();
+});
+addRow(card, registerLink, 14);
         getRootPane().setDefaultButton(loginButton);
     }
 
@@ -34,7 +39,7 @@ public class login extends JFrame {
 
         Image blurred = new ImageIcon(picture.getScaledInstance(64, 36, Image.SCALE_SMOOTH)).getImage();
 
-        JPanel background = new JPanel(new GridBagLayout()) { // GridBagLayout centres the card
+        JPanel background = new JPanel(new GridBagLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
                 g.drawImage(picture, 0, 0, getWidth(), getHeight(), this);
@@ -48,7 +53,7 @@ public class login extends JFrame {
                 g2.clip(new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), 30, 30));
                 g2.drawImage(blurred, -getX(), -getY(),
                         getParent().getWidth(), getParent().getHeight(), null);
-                g2.setColor(new Color(0, 0, 0, 90)); // see-through black
+                g2.setColor(new Color(0, 0, 0, 90)); 
                 g2.fillRect(0, 0, getWidth(), getHeight());
                 g2.setColor(Color.LIGHT_GRAY);
                 g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 30, 30);
@@ -114,7 +119,7 @@ public class login extends JFrame {
         return label;
     }
 
-    /** A white button with round ends. */
+
     static JButton createButton(String text) {
         JButton button = new JButton(text) {
             @Override
@@ -122,7 +127,7 @@ public class login extends JFrame {
                 smooth(g);
                 g.setColor(getModel().isRollover() ? new Color(225, 225, 240) : Color.WHITE);
                 g.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight());
-                super.paintComponent(g); // draws the text on top
+                super.paintComponent(g); 
             }
         };
         button.setContentAreaFilled(false);
