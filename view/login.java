@@ -7,26 +7,56 @@ import java.awt.geom.RoundRectangle2D;
 
 public class login extends JFrame {
 
+    private final JTextField nameField = new JTextField();
+    private final JPasswordField passwordField = new JPasswordField();
+    private final JLabel message = createLabel(" ");
+    private final JButton loginButton = createButton("Login");
+    private final JButton registerLink = createLink("<html>Don't have an account? <b>Register</b></html>");
+
     public login() {
         JPanel card = createScreen(this, "Login");
-        addField(card, new JTextField(), "Name", "user.png", 24);
-        addField(card, new JPasswordField(), "Password", "lock.png", 14);
+        addField(card, nameField, "Name", "user.png", 24);
+        addField(card, passwordField, "Password", "lock.png", 14);
 
         JCheckBox remember = new JCheckBox("Remember me");
         remember.setOpaque(false);
         remember.setForeground(Color.WHITE);
         remember.setFont(font(Font.PLAIN, 13));
 
-        JButton loginButton = createButton("Login");
         addRow(card, remember, 14);
-        addRow(card, loginButton, 18);
-        JButton registerLink = createLink("<html>Don't have an account? <b>Register</b></html>");
-registerLink.addActionListener(e -> {
-    new register().setVisible(true);
-    dispose();
-});
-addRow(card, registerLink, 14);
+        addRow(card, message, 8);
+        addRow(card, loginButton, 8);
+        addRow(card, registerLink, 14);
         getRootPane().setDefaultButton(loginButton);
+    }
+
+    // ----- Used by the controller -----
+
+    public String getUserName() {
+        return nameField.getText();
+    }
+
+    public String getPassword() {
+        return new String(passwordField.getPassword());
+    }
+
+    public void addLoginListener(ActionListener listener) {
+        loginButton.addActionListener(listener);
+    }
+
+    public void addRegisterListener(ActionListener listener) {
+        registerLink.addActionListener(listener);
+    }
+
+    public void showMessage(boolean success, String text) {
+        setMessage(message, success, text);
+    }
+
+    // ----- Drawing helpers, also used by register -----
+
+    static void setMessage(JLabel message, boolean success, String text) {
+        message.setForeground(success ? new Color(140, 255, 180) : new Color(255, 140, 150));
+        message.setText(text);
     }
 
     static JPanel createScreen(JFrame window, String title) {
