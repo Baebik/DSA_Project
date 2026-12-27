@@ -3,6 +3,7 @@ package controller;
 import model.User;
 import view.login;
 import view.register;
+import view.Mainframe;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -75,8 +76,13 @@ public class AuthControl {
 
     private void signIn() {
         String fullName = authenticate(loginView.getUserName(), loginView.getPassword());
-        loginView.showMessage(fullName != null,
-                fullName != null ? "Name and password are correct." : "Wrong name or password.");
+        if (fullName == null){
+            loginView.showMessage(false, "Wrong name or password");
+            return ;
+        }
+
+        window.dispose();
+        new Mainframe().setVisible(true);
     }
 
     private void createAccount() {
