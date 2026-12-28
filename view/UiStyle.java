@@ -8,13 +8,12 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
-/** Colours, fonts and the styled parts shared by all the screens. */
 class UiStyle {
 
-    static final Color SIDEBAR = new Color(9, 52, 58);
-    static final Color SIDEBAR_END = new Color(22, 132, 92); // bottom of the sidebar
-    static final Color ACCENT = new Color(15, 118, 100);
-    static final Color BACKGROUND = new Color(237, 246, 243); // screen background
+    static final Color SIDEBAR = new Color(62, 10, 30);
+    static final Color SIDEBAR_END = new Color(138, 7, 12); 
+    static final Color ACCENT = new Color(114, 28, 52);
+    static final Color BACKGROUND = new Color(251, 240, 241);
     static final Color BORDER = new Color(229, 231, 235);
     static final Color SOFT = new Color(249, 250, 251);
     static final Color TEXT = new Color(31, 41, 55);
@@ -23,7 +22,6 @@ class UiStyle {
     static final Color AMBER = new Color(184, 116, 0);
     static final Color GREEN = new Color(34, 134, 76);
 
-    // Fixed values for the drop-down menus.
     static final String[] STATUSES = {"In Stock", "Expiring Soon", "Pulled", "Refunded", "Disposed"};
     static final String[] RECALL_REASONS =
             {"None", "Expired", "Damaged", "Manufacturer Recall", "Wrong Supply"};
@@ -45,7 +43,6 @@ class UiStyle {
         return g2;
     }
 
-    // ----- Buttons -----
 
     static JButton button(String text) {
         return styleButton(text, ACCENT, Color.WHITE);
@@ -85,7 +82,6 @@ class UiStyle {
         return button;
     }
 
-    // ----- Inputs -----
 
     private static Border roundedBorder() {
         Border line = new AbstractBorder() {
@@ -145,9 +141,7 @@ class UiStyle {
         return combo;
     }
 
-    // ----- Layout -----
 
-    /** The white background that every screen starts with. */
     static JPanel page() {
         JPanel page = new JPanel(new BorderLayout(0, 16));
         page.setBackground(BACKGROUND);
@@ -155,7 +149,6 @@ class UiStyle {
         return page;
     }
 
-    /** A caption above an input. */
     static JPanel field(String caption, JComponent input) {
         JPanel field = new JPanel(new BorderLayout(0, 5));
         field.setOpaque(false);
@@ -164,7 +157,6 @@ class UiStyle {
         return field;
     }
 
-    /** Components placed side by side. */
     static JPanel row(Component... items) {
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         row.setOpaque(false);
@@ -175,7 +167,6 @@ class UiStyle {
         return row;
     }
 
-    /** A white panel with rounded corners and a thin border. */
     static JPanel card() {
         JPanel card = new JPanel(new BorderLayout(0, 10)) {
             @Override
@@ -193,7 +184,6 @@ class UiStyle {
         return card;
     }
 
-    /** A table inside a card, with an optional heading. */
     static JPanel tableCard(String title, JTable table) {
         JPanel card = card();
         if (title != null) {
@@ -206,7 +196,6 @@ class UiStyle {
         return card;
     }
 
-    /** An empty table that shows a message until it has rows. */
     static JTable table(String emptyText, String... columns) {
         JTable table = new JTable(new DefaultTableModel(columns, 0) {
             @Override
@@ -231,7 +220,7 @@ class UiStyle {
         table.setRowHeight(32);
         table.setShowVerticalLines(false);
         table.setGridColor(BORDER);
-        table.setSelectionBackground(new Color(224, 242, 239));
+        table.setSelectionBackground(new Color(246, 224, 228));
         table.setSelectionForeground(TEXT);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setFillsViewportHeight(true);
@@ -250,7 +239,6 @@ class UiStyle {
             }
         });
 
-        // Status words are shown in red, amber or green.
         table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override
             public Component getTableCellRendererComponent(JTable t, Object value, boolean selected,

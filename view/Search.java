@@ -29,17 +29,9 @@ class Search extends JPanel {
         top.add(search);
         top.add(sort);
 
-        // These four values stay empty until the algorithms are connected.
-        JPanel info = UiStyle.card();
-        info.setLayout(new GridLayout(1, 4, 12, 0));
-        for (String name : new String[] {"Algorithm", "Records processed", "Result", "Time complexity"}) {
-            info.add(UiStyle.field(name, UiStyle.label("-", Font.BOLD, 15, UiStyle.TEXT)));
-        }
-
         page.add(top, BorderLayout.NORTH);
         page.add(UiStyle.tableCard("Results", UiStyle.batchTable("Search or sort to see results")),
                 BorderLayout.CENTER);
-        page.add(info, BorderLayout.SOUTH);
         add(page);
     }
 }

@@ -44,8 +44,6 @@ public class Mainframe extends JFrame {
         titles.add(title);
         titles.add(subtitle);
 
-        String today = LocalDate.now()
-                .format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Locale.ENGLISH));
 
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(UiStyle.BACKGROUND);
@@ -53,7 +51,6 @@ public class Mainframe extends JFrame {
                 BorderFactory.createMatteBorder(0, 0, 1, 0, UiStyle.BORDER),
                 BorderFactory.createEmptyBorder(12, 24, 12, 24)));
         header.add(titles, BorderLayout.WEST);
-        header.add(UiStyle.label(today, Font.PLAIN, 13, UiStyle.MUTED), BorderLayout.EAST);
         return header;
     }
 
