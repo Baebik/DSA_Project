@@ -11,11 +11,10 @@ import java.awt.CardLayout;
 import java.util.HashMap;
 import java.util.Map;
 
-public class AuthControl {
-    // Saved accounts: full name in lower case -> user.
-    private final Map<String, User> accounts = new HashMap<>();
+import controller.PasswordManager;
 
-    // One window that switches between two cards, as in the course code.
+public class AuthControl {
+    private final Map<String, User> accounts = new HashMap<>();
     private static final String LOGIN = "login";
     private static final String REGISTER = "register";
     private final CardLayout cards = new CardLayout();
@@ -30,16 +29,18 @@ public class AuthControl {
         registerView.addRegisterListener(event -> createAccount());
         registerView.addLoginListener(event -> showCard(LOGIN, loginView));
 
-        // Only the insides of the two screens are placed in the window.
         content.add(loginView.getContentPane(), LOGIN);
         content.add(registerView.getContentPane(), REGISTER);
         window.setContentPane(content);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setSize(960, 580);
         window.setLocationRelativeTo(null);
+
+        for (User user : PasswordManager.loadUsers()) {
+            accounts.put(user.getFullName().toLowerCase(), user);
+        }
     }
 
-    /** Returns an error message, or null if the account was saved. */
     public String register(String firstName, String lastName, String password) {
         String cleanFirst = firstName.trim();
         String cleanLast = lastName.trim();
@@ -52,11 +53,17 @@ public class AuthControl {
         if (accounts.containsKey(key)) {
             return "That name is already registered.";
         }
+        if ((cleanFirst + cleanLast + password).contains(",")) {
+             return "Commas are not allowed.";
+            }
+            if (!PasswordManager.saveUser(user)) {
+                                return "Could not save the account.";
+                            }
         accounts.put(key, user);
         return null;
     }
 
-    /** Returns the user's full name, or null if the details are wrong. */
+
     public String authenticate(String name, String password) {
         String cleanName = name.trim();
         for (User user : accounts.values()) {
@@ -99,7 +106,6 @@ public class AuthControl {
     private void showCard(String name, JFrame view) {
         cards.show(content, name);
         window.setTitle(view.getTitle());
-        // The Enter key presses the main button of the visible screen.
         window.getRootPane().setDefaultButton(view.getRootPane().getDefaultButton());
     }
 }

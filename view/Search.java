@@ -3,7 +3,6 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-/** Searching and sorting, with a panel describing the algorithm used. */
 class Search extends JPanel {
 
     Search() {

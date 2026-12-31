@@ -3,7 +3,7 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-/** Summary cards, expiry alerts and recently added batches. */
+
 class DashboardPanel extends JPanel {
 
     DashboardPanel() {
@@ -29,7 +29,6 @@ class DashboardPanel extends JPanel {
         add(page);
     }
 
-    /** A solid colour card with a large number. */
     private JPanel statCard(String title, String value, Color colour) {
         JPanel card = new JPanel(new BorderLayout(0, 6)) {
             @Override

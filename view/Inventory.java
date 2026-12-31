@@ -3,7 +3,6 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-/** The list of medicine batches with filters and the add / edit form. */
 class Inventory extends JPanel {
 
     Inventory() {
@@ -38,7 +37,6 @@ class Inventory extends JPanel {
         add(page);
     }
 
-    /** The pop-up form. Save and Cancel only close it for now. */
     private void showForm(String title) {
         JDialog dialog = new JDialog(SwingUtilities.getWindowAncestor(this), title,
                 Dialog.ModalityType.APPLICATION_MODAL);

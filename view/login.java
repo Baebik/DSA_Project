@@ -30,7 +30,6 @@ public class login extends JFrame {
         getRootPane().setDefaultButton(loginButton);
     }
 
-    // ----- Used by the controller -----
 
     public String getUserName() {
         return nameField.getText();
@@ -52,7 +51,6 @@ public class login extends JFrame {
         setMessage(message, success, text);
     }
 
-    // ----- Drawing helpers, also used by register -----
 
     static void setMessage(JLabel message, boolean success, String text) {
         message.setForeground(success ? new Color(140, 255, 180) : new Color(255, 140, 150));

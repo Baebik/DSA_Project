@@ -3,7 +3,6 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-/** Two tabs: expiry monitoring and the recall pull worklist. */
 class ExpiryRecall extends JPanel {
 
     private final CardLayout cards = new CardLayout();
@@ -52,7 +51,6 @@ class ExpiryRecall extends JPanel {
                 UiStyle.field("Show", UiStyle.combo(
                         "All", "Expired", "Critical", "Warning", "Upcoming", "Safe")));
 
-        // Colour key for the urgency levels.
         JPanel key = UiStyle.row();
         for (String level : new String[] {"Expired", "Critical", "Warning", "Upcoming", "Safe"}) {
             key.add(UiStyle.label("\u25CF " + level + "    ", Font.BOLD, 12,

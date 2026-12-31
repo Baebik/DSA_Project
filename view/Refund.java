@@ -3,7 +3,6 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-/** Refunds that suppliers owe for pulled batches. */
 class Refund extends JPanel {
 
     Refund() {

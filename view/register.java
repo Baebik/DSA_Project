@@ -3,7 +3,6 @@ package view;
 import javax.swing.*;
 import java.awt.event.ActionListener;
 
-/** The registration window. */
 public class register extends JFrame {
 
     private final JTextField firstNameField = new JTextField();
@@ -28,7 +27,6 @@ public class register extends JFrame {
         getRootPane().setDefaultButton(registerButton);
     }
 
-    // ----- Used by the controller -----
 
     public String getFirstName() {
         return firstNameField.getText();

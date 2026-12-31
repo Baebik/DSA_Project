@@ -2,11 +2,7 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
-/** The window: sidebar on the left, header on top, one screen in the middle. */
 public class Mainframe extends JFrame {
 
     private final CardLayout cards = new CardLayout();
@@ -117,7 +113,6 @@ public class Mainframe extends JFrame {
         menu.add(button);
     }
 
-    /** Small drawn icons: 0-4 for the menu, 5 for the logo. */
     private Icon icon(int type) {
         int size = type == 5 ? 30 : 18;
         return new Icon() {
@@ -132,33 +127,33 @@ public class Mainframe extends JFrame {
             public void paintIcon(Component c, Graphics g, int x, int y) {
                 Graphics2D g2 = UiStyle.smooth(g);
                 g2.translate(x, y);
-                g2.setColor(c.getForeground()); // same colour as the button text
+                g2.setColor(c.getForeground()); 
                 g2.setStroke(new BasicStroke(1.7f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                 switch (type) {
-                    case 0: // dashboard
+                    case 0:
                         for (int i = 0; i < 4; i++) {
                             g2.drawRoundRect(2 + (i % 2) * 8, 2 + (i / 2) * 8, 6, 6, 2, 2);
                         }
                         break;
-                    case 1: // inventory box
+                    case 1: 
                         g2.drawRoundRect(2, 6, 14, 10, 2, 2);
                         g2.drawRect(1, 2, 16, 4);
                         g2.drawLine(7, 10, 11, 10);
                         break;
-                    case 2: // clock
+                    case 2:
                         g2.drawOval(1, 1, 15, 15);
                         g2.drawLine(9, 5, 9, 9);
                         g2.drawLine(9, 9, 12, 11);
                         break;
-                    case 3: // banknote
+                    case 3: 
                         g2.drawRoundRect(1, 4, 16, 11, 3, 3);
                         g2.drawOval(6, 7, 5, 5);
                         break;
-                    case 4: // magnifier
+                    case 4: 
                         g2.drawOval(2, 2, 10, 10);
                         g2.drawLine(11, 11, 16, 16);
                         break;
-                    default: // logo: a medical cross
+                    default: 
                         g2.setColor(Color.WHITE);
                         g2.fillRoundRect(0, 0, 30, 30, 10, 10);
                         g2.setColor(UiStyle.ACCENT);
